@@ -10,6 +10,7 @@ import net.minecraft.client.world.ClientWorld;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.particle.ParticleTypes;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.random.Random;
 import net.minecraft.world.Heightmap;
@@ -28,11 +29,12 @@ public class VisualSnowMod implements ClientModInitializer {
     public void onInitializeClient() {
         config = SnowConfig.load();
 
+        KeyBinding.Category category = KeyBinding.Category.create(Identifier.of(MOD_ID, "main"));
         toggleKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
                 "key.visual_snow.toggle",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_K,
-                "category.visual_snow.main"
+                category
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(this::onClientTick);
@@ -74,7 +76,7 @@ public class VisualSnowMod implements ClientModInitializer {
 
             BlockPos checkPos = new BlockPos(x, playerPos.getY(), z);
 
-            if (!config.everywhere && !world.getBiome(checkPos).value().coldEnoughToSnow(checkPos, world.getSeaLevel())) {
+            if (!config.everywhere && world.getBiome(checkPos).value().getTemperature() >= 0.15f) {
                 continue;
             }
 
