@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "visual_snow",
+	"version": "${version}",
+	"name": "Visual Snow",
+	"description": "Добавляет визуальный эффект падающего снега на клиенте.",
+	"authors": [
+		"You"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.example.visualsnow.VisualSnowMod"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.16.0",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
